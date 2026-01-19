@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>SRT Motors - Calculadora</title>
+        <link rel="icon" href="favicon.ico" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main class="servicos-container">
+            <div class="logo-container"><img src="logo.png" alt="SRT Motors Logo" /></div>
+            <div class="servicos-grid">
+    <div class="categoria-servico full-width tab-container">
+        <nav class="tab-nav" role="tablist" aria-label="Seleção de tipo de veículo">
+            <button class="tab-btn" role="tab" aria-selected="true" id="tab-btn-carros">Melhorias Carro</button>
+            <button class="tab-btn" role="tab" aria-selected="false" id="tab-btn-heli">Melhorias Helicóptero</button>
+            <button class="tab-btn" role="tab" aria-selected="false" id="tab-btn-caminhao">Melhorias Caminhão</button>
+        </nav>
+
+        <div class="tab-content-wrapper">
+            <div class="tab-content" role="tabpanel" id="tab-carros">
+                <div class="grupo-botoes" id="grupo-melhorias-carros">
+                    <button class="btn btn-toggle" id="btn-carro-freio" data-name="Freio">Freio</button>
+                    <button class="btn btn-toggle" id="btn-carro-motor" data-name="Motor">Motor</button>
+                    <button class="btn btn-toggle" id="btn-carro-suspensao" data-name="Suspensão">Suspensão</button>
+                    <button class="btn btn-toggle" id="btn-carro-blindagem" data-name="Blindagem">Blindagem</button>
+                    <button class="btn btn-toggle" id="btn-carro-transmissao" data-name="Transmissão">Transmissão</button>
+                    <button class="btn btn-toggle" id="btn-carro-turbo" data-name="Turbo">Turbo</button>
+                    <button class="btn btn-remover" id="limpar-melhorias-carros">Remover Tudo</button>
+                    <hr class="separador-atalho">
+                    <span class="label-atalho">Atalhos Full-Tuning:</span>
+                    <div class="grupo-botoes radio-group">
+                        <button class="btn btn-radio" id="btn-carro-full-com">Com Blindagem</button>
+                        <button class="btn btn-radio" id="btn-carro-full-sem">Sem Blindagem</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" role="tabpanel" id="tab-heli">
+                <div class="grupo-botoes" id="grupo-melhorias-heli">
+                    <button class="btn btn-toggle" id="btn-heli-freio" data-name="Freio">Freio</button>
+                    <button class="btn btn-toggle" id="btn-heli-motor" data-name="Motor">Motor</button>
+                    <button class="btn btn-toggle" id="btn-heli-suspensao" data-name="Suspensão">Suspensão</button>
+                    <button class="btn btn-toggle" id="btn-heli-blindagem" data-name="Blindagem">Blindagem</button>
+                    <button class="btn btn-toggle" id="btn-heli-transmissao" data-name="Transmissão">Transmissão</button>
+                    <button class="btn btn-toggle" id="btn-heli-turbo" data-name="Turbo">Turbo</button>
+                    <button class="btn btn-remover" id="limpar-melhorias-heli">Remover Tudo</button>
+                    <hr class="separador-atalho">
+                    <span class="label-atalho">Atalhos Full-Tuning (Heli):</span>
+                    <div class="grupo-botoes radio-group">
+                        <button class="btn btn-radio" id="btn-heli-full-com">Com Blindagem</button>
+                        <button class="btn btn-radio" id="btn-heli-full-sem">Sem Blindagem</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" role="tabpanel" id="tab-caminhao">
+                <div class="grupo-botoes" id="grupo-melhorias-caminhao">
+                    <button class="btn btn-toggle" id="btn-caminhao-freio" data-name="Freio">Freio</button>
+                    <button class="btn btn-toggle" id="btn-caminhao-motor" data-name="Motor">Motor</button>
+                    <button class="btn btn-toggle" id="btn-caminhao-suspensao" data-name="Suspensão">Suspensão</button>
+                    <button class="btn btn-toggle" id="btn-caminhao-blindagem" data-name="Blindagem">Blindagem</button>
+                    <button class="btn btn-toggle" id="btn-caminhao-transmissao" data-name="Transmissão">Transmissão</button>
+                    <button class="btn btn-toggle" id="btn-caminhao-turbo" data-name="Turbo">Turbo</button>
+                    <button class="btn btn-remover" id="limpar-melhorias-caminhao">Remover Tudo</button>
+                    <hr class="separador-atalho">
+                    <span class="label-atalho">Atalhos Full-Tuning (Caminhão):</span>
+                    <div class="grupo-botoes radio-group">
+                        <button class="btn btn-radio" id="btn-caminhao-full-com">Com Blindagem</button>
+                        <button class="btn btn-radio" id="btn-caminhao-full-sem">Sem Blindagem</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="categoria-servico" id="container-modificacao">
+        <h3>Modificação</h3>
+        <div class="grupo-botoes contador">
+            <button class="btn" id="btn-mod-remove" aria-label="Remover um">-</button>
+            <span class="contador-display" id="display-mod">0</span>
+            <button class="btn" id="btn-mod-add" aria-label="Adicionar um">+</button>
+            <button class="btn btn-remover" id="btn-mod-clear" aria-label="Zerar modificações">X</button>
+        </div>
+        <p class="preco-unitario">Cada modificação: R$ --</p>
+    </div>
+
+    <div class="categoria-servico" id="container-reparo">
+        <h3>Reparo</h3>
+        <div class="grupo-botoes">
+            <button class="btn btn-toggle" id="btn-reparo" data-name="Reparo">Adicionar</button>
+        </div>
+    </div>
+
+    <div class="categoria-servico" id="container-xenon">
+        <h3>Xenons</h3>
+        <div class="grupo-botoes radio-group">
+            <button class="btn btn-radio" id="btn-xenon-completo" data-name="Xenon (Completo)">Completo</button>
+            <button class="btn btn-radio" id="btn-xenon-cor" data-name="Xenon (Cor)">Apenas Cor</button>
+        </div>
+    </div>
+
+    <div class="categoria-servico" id="container-neon">
+        <h3>Neons</h3>
+        <div class="grupo-botoes radio-group">
+            <button class="btn btn-radio" id="btn-neon-completo" data-name="Neon (Completo)">Completo</button>
+            <button class="btn btn-radio" id="btn-neon-cor" data-name="Neon (Cor)">Apenas cor</button>
+        </div>
+    </div>
+</div>
+            <aside class="resumo-orcamento">
+                <div>
+                    <h3>Resumo do Orçamento</h3>
+                    <ul id="lista-resumo">
+                        <li class="vazio">Nenhum serviço selecionado.</li>
+                    </ul>
+                </div>
+                <div class="resumo-bottom">
+                    <hr class="separador-atalho" style="margin: 0.5rem 0 1rem 0" />
+                    <h3>Desconto</h3>
+                    <div class="grupo-botoes" id="grupo-desconto">
+                        <button class="btn btn-desconto" id="btn-desconto-5">5%</button
+                        ><button class="btn btn-desconto" id="btn-desconto-10">10%</button
+                        ><button class="btn btn-desconto" id="btn-desconto-15">15%</button>
+                    </div>
+                    <hr class="separador-atalho" style="margin: 1.5rem 0 1rem 0" />
+                    <div class="resumo-total">
+                        <h2>PREÇO TOTAL</h2>
+                        <h1 id="display-total">R$ 0,00</h1>
+                    </div>
+                    <div class="resumo-botoes">
+                        <button class="btn btn-remover" id="btn-zerar-total">Zerar Tudo</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+        <div id="modal-overlay" class="modal-overlay"></div>
+        <div id="modal-confirmacao" class="modal-confirmacao" role="alertdialog">
+            <h3 id="modal-titulo">Confirmar Ação</h3>
+            <p id="modal-mensagem">Deseja realmente zerar o orçamento?</p>
+            <div class="modal-botoes">
+                <button id="modal-btn-cancelar" class="btn">Cancelar</button
+                ><button id="modal-btn-confirmar" class="btn btn-remover">Confirmar</button>
+            </div>
+        </div>
+        <div id="toast-notificacao"></div>
+        <script src="script.js"></script>
+    </body>
+</html>
